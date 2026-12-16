@@ -175,3 +175,6 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// Twin Lanterns: three hand-painted scenes, twenty-five differences to find.
+export const TWIN_LANTERNS_SCENES = ["harbor", "garden", "market"] as const;
