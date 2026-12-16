@@ -17,7 +17,7 @@ import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
-import { SCREENSHOTS } from './screenshots-data.ts';
+import { generatedScreenshots } from './screenshots-gen.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -27,10 +27,10 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
-// If the checkout carries no screenshot image files (text-only push), decode the embedded copies.
+// If the checkout carries no screenshot image files (text-only push), paint them now.
 if (readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.')).length === 0) {
-  for (const [name, b64] of Object.entries(SCREENSHOTS)) {
-    writeFileSync(join(out, 'screenshots', name), Buffer.from(b64, 'base64'));
+  for (const [name, png] of Object.entries(generatedScreenshots())) {
+    writeFileSync(join(out, 'screenshots', name), png);
   }
 }
 
